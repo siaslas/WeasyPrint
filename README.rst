@@ -31,3 +31,39 @@ required to contribute to WeasyPrint. Unless explicitly stated otherwise, any
 contribution intentionally submitted for inclusion is licensed under the BSD
 3-clause license, without any additional terms or conditions. For full
 authorship information, see the version control history.
+
+Working with this checkout
+==========================
+
+This checkout is hosted at ``siaslas/WeasyPrint``; upstream authorship and
+resources are credited above. Requires Python 3.9+ and native Pango 1.44+
+libraries. See ``docs/first_steps.rst`` for platform-specific native setup.
+
+Install this source tree in an isolated environment::
+
+  git clone https://github.com/siaslas/WeasyPrint.git
+  cd WeasyPrint
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install .
+  weasyprint --info
+
+On Windows, activate with ``.venv\Scripts\Activate.ps1`` in PowerShell.
+Python packages alone do not install all native rendering libraries.
+
+Convert a local HTML document to PDF::
+
+  weasyprint input.html output.pdf
+
+Or use the Python API::
+
+  from weasyprint import HTML
+  HTML(filename="input.html").write_pdf("output.pdf")
+
+For development, install the test extra and run the existing suite::
+
+  python -m pip install -e '.[test]'
+  python -m pytest
+
+Fonts and native libraries can affect rendering tests. Read
+``docs/contribute.rst`` for the full contributor workflow.
